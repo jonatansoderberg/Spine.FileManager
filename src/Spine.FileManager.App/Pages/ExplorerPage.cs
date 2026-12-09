@@ -6,7 +6,7 @@ namespace Spine.FileManager.Pages;
 
 // On the Mac the explorer reaches into the title bar: its tabs sit in the title bar's row and the window shows no title.
 #if MACCATALYST
-[NavigableRegion(IsHeaderBarVisible = false, SafeAreaEdges = SafeAreaEdges.None)]
+[NavigableRegion(IsHeaderBarVisible = false, SafeAreaEdges = PageEdges.None)]
 #else
 [NavigableRegion(IsHeaderBarVisible = false)]
 #endif

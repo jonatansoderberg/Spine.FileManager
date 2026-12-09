@@ -519,8 +519,8 @@
                 <!-- Icons only, as in Finder: a segment with a title shows it as text too. -->
                 <SegmentedControl Grid.Column="5" SelectedIndex="{Binding ViewIndex}" VerticalOptions="Center" Margin="4,0,0,0"
                                   ToolTipProperties.Text="{String Explorer.View}" SemanticProperties.Description="{String Explorer.View}">
-                    <Segment Svg="List.svg" />
-                    <Segment Svg="Grid.svg" />
+                    <Segment Icon="List.svg" />
+                    <Segment Icon="Grid.svg" />
                 </SegmentedControl>
             </Grid>
 

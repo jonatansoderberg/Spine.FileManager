@@ -20,7 +20,7 @@
 - A component that knows what a file, folder, disk or path is belongs here. A general building block (windows, tabs, split host, key commands, drag-and-drop primitives) belongs in Spine: PR in Maui.Spine, release, bump `SpineVersion`. Never copy framework code into this repository.
 
 ## Spine
-Built on Plugin.Maui.Spine from nuget.org; every `Plugin.Maui.Spine*` package at `SpineVersion` in `Directory.Packages.props`. Pages follow the three-file pattern (`XxxPage.cs`, `XxxPage.View.xaml`, `XxxPage.ViewModel.cs`) with the two `DependentUpon` entries in the csproj. Page margins use `HeaderBarConstants.PagePadding` / `PageMargin`, inside the scroll source, never on it. `docs/spine-capability-map.md` lists what Spine offers and its gaps.
+Built on Plugin.Maui.Spine from nuget.org; every `Plugin.Maui.Spine*` package at `SpineVersion` in `Directory.Packages.props`. Pages follow the three-file pattern (`XxxPage.cs`, `XxxPage.View.xaml`, `XxxPage.ViewModel.cs`) with no entry in the csproj (Spine's build nests them, embeds the strings documents and declares the XAML namespaces; a namespace without a XAML file is a `SpineAppXmlns` item). Page margins use `HeaderBarConstants.PagePadding` / `PageMargin`, inside the scroll source, never on it. `docs/spine-capability-map.md` lists what Spine offers and its gaps.
 
 ## Languages
 English and Swedish. Every user-facing text is a key in `src/Spine.FileManager.App/Resources/Strings/strings.xml` (English, the neutral document) **and** `strings.sv.xml` (Swedish) — add both in the same change. `{String Key}` in XAML, `ISpineStrings` in code; plurals as `Key.one` / `Key.other`. Never hard-code UI text. A page's title is set from `ISpineStrings` in `OnAppearingAsync` (`[NavigableRegion(Title = …)]` takes literal text).

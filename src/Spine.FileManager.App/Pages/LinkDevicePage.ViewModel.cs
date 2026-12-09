@@ -73,7 +73,7 @@ public partial class LinkDevicePageViewModel(ISpineStrings strings, INavigationS
         {
             _back = new PageAction(null, ChooseCommand)
             {
-                Svg = "ChevronLeft.svg",
+                Icon = "ChevronLeft.svg",
                 Description = strings["Link.Back"],
                 Placement = PageActionPlacement.Primary,
                 IsVisible = Mode != LinkMode.Choose,
