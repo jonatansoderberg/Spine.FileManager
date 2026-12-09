@@ -6,13 +6,14 @@
 
 	<!-- Spine — every Plugin.Maui.Spine* package at the same version -->
 	<PropertyGroup>
-		<SpineVersion>0.261119.1593</SpineVersion>
+		<SpineVersion>0.261209.1836</SpineVersion>
 	</PropertyGroup>
 	<ItemGroup>
 		<PackageVersion Include="Plugin.Maui.Spine" Version="$(SpineVersion)" />
 		<PackageVersion Include="Plugin.Maui.Spine.Svg.Icons" Version="$(SpineVersion)" />
 		<PackageVersion Include="Plugin.Maui.Spine.Barcodes" Version="$(SpineVersion)" />
 		<PackageVersion Include="Plugin.Maui.Spine.Scanner" Version="$(SpineVersion)" />
+		<PackageVersion Include="Plugin.Maui.Spine.Versioning" Version="$(SpineVersion)" />
 	</ItemGroup>
 
 	<!-- The app -->

@@ -120,7 +120,7 @@ public partial class OperationsPageViewModel : ViewModelBase
             await explorer.OpenLocationCommand.ExecuteAsync(row.Operation.Target);
     }
 
-    [PageAction(Svg = "Clean.svg")]
+    [PageAction(Icon = "Clean.svg")]
     [RelayCommand]
     private void ClearFinished()
     {

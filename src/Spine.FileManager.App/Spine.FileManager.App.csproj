@@ -10,8 +10,6 @@
 
 		<ApplicationTitle>Spine File Manager</ApplicationTitle>
 		<ApplicationId>se.cosmomedia.filemanager</ApplicationId>
-		<ApplicationDisplayVersion>0.1</ApplicationDisplayVersion>
-		<ApplicationVersion>1</ApplicationVersion>
 
 		<WindowsPackageType>None</WindowsPackageType>
 	</PropertyGroup>
@@ -24,7 +22,7 @@
 	<ItemGroup>
 		<MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#2F6FEB" />
 		<MauiImage Include="Resources\Images\*.svg" BaseSize="32,32" />
-		<!-- Menus (MenuAction.Svg) draw their icons from embedded SVGs. -->
+		<!-- Menus (MenuAction.Icon) draw their icons from embedded SVGs. -->
 		<EmbeddedResource Include="Resources\Images\folder.svg" />
 		<!-- The tray icon, drawn at runtime by Spine from an embedded SVG. -->
 		<EmbeddedResource Include="Resources\Tray\tray.svg" />
@@ -32,9 +30,7 @@
 		<EmbeddedResource Include="Resources\Glyphs\*.svg" />
 		<!-- Icons in menus also come from Spine's set (Star, Edit, Copy, Delete, Unpin). -->
 		<MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#2F6FEB" BaseSize="128,128" />
-		<!-- English is the neutral document, Swedish strings.sv.xml (ISpineStrings). WithCulture="false" keeps the
-		     .sv. files out of a satellite assembly, where Spine does not look. -->
-		<EmbeddedResource Include="Resources\Strings\*.xml" WithCulture="false" />
+		<!-- Resources\Strings\*.xml (English neutral, Swedish strings.sv.xml) is embedded by Spine's build. -->
 	</ItemGroup>
 
 	<ItemGroup>
@@ -49,53 +45,17 @@
 		<PackageReference Include="Plugin.Maui.Spine.Svg.Icons" />
 		<PackageReference Include="Plugin.Maui.Spine.Barcodes" />
 		<PackageReference Include="Plugin.Maui.Spine.Scanner" />
+		<!-- The version: major.yyMMdd.revision and the build id (Maui.Spine docs/wiki/versioning.md). -->
+		<PackageReference Include="Plugin.Maui.Spine.Versioning" />
 	</ItemGroup>
 
 	<ItemGroup>
 		<ProjectReference Include="..\Spine.FileManager.Core\Spine.FileManager.Core.csproj" />
 	</ItemGroup>
 
-	<!-- Spine pages: the ViewModel half of each page is compiled through its DependentUpon entry below. -->
+	<!-- XAML reaches the controls written in C# without a prefix; Pages is declared by Spine's build. -->
 	<ItemGroup>
-		<Compile Remove="**\*.ViewModel.cs" />
-	</ItemGroup>
-
-	<ItemGroup>
-		<MauiXaml Update="Pages\ExplorerPage.View.xaml">
-			<Generator>MSBuild:Compile</Generator>
-			<DependentUpon>ExplorerPage.cs</DependentUpon>
-		</MauiXaml>
-		<Compile Include="Pages\ExplorerPage.ViewModel.cs">
-			<DependentUpon>ExplorerPage.cs</DependentUpon>
-		</Compile>
-		<MauiXaml Update="Pages\OperationsPage.View.xaml">
-			<Generator>MSBuild:Compile</Generator>
-			<DependentUpon>OperationsPage.cs</DependentUpon>
-		</MauiXaml>
-		<Compile Include="Pages\OperationsPage.ViewModel.cs">
-			<DependentUpon>OperationsPage.cs</DependentUpon>
-		</Compile>
-		<MauiXaml Update="Pages\FirstRunPage.View.xaml">
-			<Generator>MSBuild:Compile</Generator>
-			<DependentUpon>FirstRunPage.cs</DependentUpon>
-		</MauiXaml>
-		<Compile Include="Pages\FirstRunPage.ViewModel.cs">
-			<DependentUpon>FirstRunPage.cs</DependentUpon>
-		</Compile>
-		<MauiXaml Update="Pages\SettingsPage.View.xaml">
-			<Generator>MSBuild:Compile</Generator>
-			<DependentUpon>SettingsPage.cs</DependentUpon>
-		</MauiXaml>
-		<Compile Include="Pages\SettingsPage.ViewModel.cs">
-			<DependentUpon>SettingsPage.cs</DependentUpon>
-		</Compile>
-		<MauiXaml Update="Pages\LinkDevicePage.View.xaml">
-			<Generator>MSBuild:Compile</Generator>
-			<DependentUpon>LinkDevicePage.cs</DependentUpon>
-		</MauiXaml>
-		<Compile Include="Pages\LinkDevicePage.ViewModel.cs">
-			<DependentUpon>LinkDevicePage.cs</DependentUpon>
-		</Compile>
+		<SpineAppXmlns Include="Spine.FileManager.Controls" />
 	</ItemGroup>
 
 </Project>

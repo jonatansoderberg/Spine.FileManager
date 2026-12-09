@@ -15,18 +15,18 @@ public static class MauiProgram
             .UseMauiApp<App>()
             .UseSpine(options =>
             {
-                options.AddAssembly(typeof(MauiProgram).Assembly);
-                options.AppTitle = "Spine File Manager";
                 options.Windows.InitialWidth = 1200;
                 options.Windows.InitialHeight = 760;
                 options.Windows.MinWidth = 480;
                 options.Windows.MinHeight = 360;
-                options.Windows.PersistWindowPosition = true;
                 // Mica or Acrylic behind the window, the user's choice in Settings: Spine's on Windows, WindowMaterial on the Mac.
                 options.Windows.Backdrop = WindowBackdrops.ForWindows;
                 // A tray icon with the shortcuts (ShortcutHandler). Closing the window keeps the app running in the
                 // background, so other devices can still send files and transfers go on.
                 options.Shortcuts.UseHandler<ShortcutHandler>();
+                // The explorer draws its own tab row in the title bar and has no header bar: keep the plain title bar's
+                // height (Spine's unified row, the default since 0.261209.1836, is 8 points taller).
+                options.MacOS.UnifiedTitleBar = false;
                 options.MacOS.ShowTrayIcon = true;
                 options.MacOS.TrayIconSvg = "tray.svg";
                 options.MacOS.TrayIconTooltip = "Spine File Manager";
