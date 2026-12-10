@@ -6,7 +6,7 @@
 
 	<!-- Spine — every Plugin.Maui.Spine* package at the same version -->
 	<PropertyGroup>
-		<SpineVersion>0.261210.1932</SpineVersion>
+		<SpineVersion>0.261210.1937</SpineVersion>
 	</PropertyGroup>
 	<ItemGroup>
 		<PackageVersion Include="Plugin.Maui.Spine" Version="$(SpineVersion)" />
