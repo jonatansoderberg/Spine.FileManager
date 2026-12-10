@@ -1,6 +1,5 @@
 using Microsoft.Maui.LifecycleEvents;
 using Microsoft.Extensions.Logging;
-using Plugin.Maui.Spine.Extensions;
 using Spine.FileManager.Services;
 using Spine.FileManager.Storage.FileSystem;
 
